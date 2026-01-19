@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محول العملات</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>محول العملات</h2>
+        
+        <div class="input-group">
+            <input type="number" id="amount" value="1" oninput="getExchangeRate()" placeholder="المبلغ">
+        </div>
+
+        <div class="converter-box">
+            <div class="field">
+                <div class="label-with-flag">
+                    <img id="from-flag" src="https://flagcdn.com/w40/us.png">
+                    <span>من</span>
+                </div>
+                <select id="from-currency" onchange="updateUI()"></select>
+            </div>
+
+            <div class="swap-icon" onclick="swapCurrencies()">⇆</div>
+
+            <div class="field">
+                <div class="label-with-flag">
+                    <img id="to-flag" src="https://flagcdn.com/w40/eg.png">
+                    <span>إلى</span>
+                </div>
+                <select id="to-currency" onchange="updateUI()"></select>
+            </div>
+        </div>
+
+        <div class="result-card">
+            <div id="result-value">0.00</div>
+            <div id="result-currency">---</div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
